@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🩺 اختبر نفسك: ما مدى معرفتك بمرض السكري؟</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+      body {
+        font-family: "Tajawal", sans-serif;
+        background-color: #f8fbff;
+        color: #023e8a;
+        padding: 20px;
+        max-width: 800px;
+        margin: auto;
+      }
+      h1 {
+        text-align: center;
+        color: #0077b6;
+      }
+      .quiz-container {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .question {
+        margin-bottom: 20px;
+      }
+      .question h3 {
+        color: #03045e;
+      }
+      button {
+        background-color: #0077b6;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #023e8a;
+      }
+      .result {
+        margin-top: 30px;
+        background-color: #e3f2fd;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 18px;
+      }
+      .qr-section {
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: #f0f7ff;
+        border-radius: 12px;
+      }
+      #qrcode {
+        display: inline-block;
+        padding: 15px;
+        background: white;
+        border-radius: 10px;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quiz-container">
+      <div class="qr-section">
+        <h2 style="color: #0077b6; margin-bottom: 10px">📱 شارك الاختبار</h2>
+        <p style="color: #023e8a">
+          امسح الرمز بكاميرا هاتفك للوصول إلى الاختبار
+        </p>
+        <div id="qrcode"></div>
+      </div>
+
+      <h1>🩺 اختبر نفسك: ما مدى معرفتك بمرض السكري؟</h1>
+      <p>
+        هذا الاختبار يهدف لقياس مدى معرفتك بمرض السكري وأعراضه وطرق الوقاية
+        منه.<br />اختر الإجابة الصحيحة لكل سؤال، وفي النهاية ستظهر نتيجتك.
+      </p>
+
+      <form id="quizForm">
+        <div class="question">
+          <h3>1. ما هو السبب الرئيسي لمرض السكري؟</h3>
+          <label
+            ><input type="radio" name="q1" value="1" /> ضعف إنتاج
+            الإنسولين</label
+          ><br />
+          <label
+            ><input type="radio" name="q1" value="0" /> زيادة إنتاج العصارات
+            الهضمية</label
+          ><br />
+          <label
+            ><input type="radio" name="q1" value="0" /> نقص كريات الدم
+            الحمراء</label
+          ><br />
+          <label
+            ><input type="radio" name="q1" value="0" /> نقص الفيتامينات</label
+          >
+        </div>
+
+        <div class="question">
+          <h3>2. أي من الأنواع التالية يُعد من أنواع السكري؟</h3>
+          <label><input type="radio" name="q2" value="0" /> النوع الأول</label
+          ><br />
+          <label><input type="radio" name="q2" value="0" /> النوع الثاني</label
+          ><br />
+          <label><input type="radio" name="q2" value="0" /> سكري الحمل</label
+          ><br />
+          <label><input type="radio" name="q2" value="1" /> جميع ما سبق</label>
+        </div>
+
+        <div class="question">
+          <h3>3. ما هو العرض الأكثر شيوعًا لمرض السكري؟</h3>
+          <label
+            ><input type="radio" name="q3" value="1" /> العطش والتبول
+            المتكرر</label
+          ><br />
+          <label><input type="radio" name="q3" value="0" /> ألم المعدة</label
+          ><br />
+          <label><input type="radio" name="q3" value="0" /> السعال</label><br />
+          <label
+            ><input type="radio" name="q3" value="0" /> الحكة في العين</label
+          >
+        </div>
+
+        <div class="question">
+          <h3>4. ما هو المستوى الطبيعي لسكر الدم (صائم) عند الشخص السليم؟</h3>
+          <label
+            ><input type="radio" name="q4" value="1" /> أقل من 100
+            ملغ/دسل</label
+          ><br />
+          <label
+            ><input type="radio" name="q4" value="0" /> بين 120 – 150
+            ملغ/دسل</label
+          ><br />
+          <label
+            ><input type="radio" name="q4" value="0" /> أكثر من 180
+            ملغ/دسل</label
+          ><br />
+          <label><input type="radio" name="q4" value="0" /> لا أعرف</label>
+        </div>
+
+        <div class="question">
+          <h3>5. من العوامل التي تزيد خطر الإصابة بالسكري:</h3>
+          <label><input type="radio" name="q5" value="0" /> زيادة الوزن</label
+          ><br />
+          <label
+            ><input type="radio" name="q5" value="0" /> قلة النشاط البدني</label
+          ><br />
+          <label
+            ><input type="radio" name="q5" value="0" /> وجود تاريخ عائلي
+            للمرض</label
+          ><br />
+          <label><input type="radio" name="q5" value="1" /> جميع ما سبق</label>
+        </div>
+
+        <div class="question">
+          <h3>6. أي من الأطعمة التالية يُفضل تجنبها للمصاب بالسكري؟</h3>
+          <label
+            ><input type="radio" name="q6" value="1" /> المشروبات الغازية</label
+          ><br />
+          <label
+            ><input type="radio" name="q6" value="0" /> الخضروات الورقية</label
+          ><br />
+          <label><input type="radio" name="q6" value="0" /> الأسماك</label
+          ><br />
+          <label
+            ><input type="radio" name="q6" value="0" /> الحبوب الكاملة</label
+          >
+        </div>
+
+        <div class="question">
+          <h3>7. ما هو دور الإنسولين في الجسم؟</h3>
+          <label
+            ><input type="radio" name="q7" value="1" /> يخفض مستوى السكر في
+            الدم</label
+          ><br />
+          <label><input type="radio" name="q7" value="0" /> يرفع ضغط الدم</label
+          ><br />
+          <label><input type="radio" name="q7" value="0" /> يقلل الشهية</label
+          ><br />
+          <label
+            ><input type="radio" name="q7" value="0" /> يزيد من الدهون</label
+          >
+        </div>
+
+        <div class="question">
+          <h3>
+            8. هل يمكن السيطرة على مرض السكري من النوع الثاني دون أدوية في بعض
+            الحالات؟
+          </h3>
+          <label
+            ><input type="radio" name="q8" value="1" /> نعم، عن طريق الحمية
+            والرياضة</label
+          ><br />
+          <label><input type="radio" name="q8" value="0" /> لا، مستحيل</label
+          ><br />
+          <label
+            ><input type="radio" name="q8" value="0" /> فقط عند الأطفال</label
+          ><br />
+          <label><input type="radio" name="q8" value="0" /> لا أعرف</label>
+        </div>
+
+        <div class="question">
+          <h3>9. ما المضاعفات التي قد يسببها إهمال علاج السكري؟</h3>
+          <label
+            ><input type="radio" name="q9" value="1" /> أمراض القلب والكلى
+            والعين</label
+          ><br />
+          <label><input type="radio" name="q9" value="0" /> فقر الدم فقط</label
+          ><br />
+          <label><input type="radio" name="q9" value="0" /> السعال المزمن</label
+          ><br />
+          <label
+            ><input type="radio" name="q9" value="0" /> لا توجد مضاعفات</label
+          >
+        </div>
+
+        <div class="question">
+          <h3>10. كم مرة يُنصح بقياس سكر الدم للمصاب بالسكري؟</h3>
+          <label
+            ><input type="radio" name="q10" value="1" /> حسب توجيه الطبيب</label
+          ><br />
+          <label><input type="radio" name="q10" value="0" /> مرة كل سنة</label
+          ><br />
+          <label><input type="radio" name="q10" value="0" /> مرة في العمر</label
+          ><br />
+          <label
+            ><input type="radio" name="q10" value="0" /> لا حاجة للقياس</label
+          >
+        </div>
+
+        <div style="text-align: center">
+          <button type="button" onclick="calculateResult()">
+            إظهار النتيجة
+          </button>
+        </div>
+      </form>
+
+      <div id="result" class="result" style="display: none"></div>
+    </div>
+
+    <script>
+      // Generate QR Code when page loads
+      window.onload = function () {
+        new QRCode(document.getElementById("qrcode"), {
+          text: window.location.href,
+          width: 200,
+          height: 200,
+          colorDark: "#0077b6",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H,
+        });
+      };
+
+      function calculateResult() {
+        let score = 0;
+        const form = document.forms["quizForm"];
+        for (let i = 1; i <= 10; i++) {
+          const q = form["q" + i];
+          if (q) {
+            for (let j = 0; j < q.length; j++) {
+              if (q[j].checked && q[j].value === "1") {
+                score++;
+              }
+            }
+          }
+        }
+        const resultDiv = document.getElementById("result");
+        let message = "";
+        if (score >= 8) {
+          message = `نتيجتك: ${score}/10 🩺 ممتاز! معرفتك بالسكري عالية 👏`;
+        } else if (score >= 5) {
+          message = `نتيجتك: ${score}/10 🩸 جيد، تحتاج إلى مزيد من التثقيف.`;
+        } else {
+          message = `نتيجتك: ${score}/10 💡 من الأفضل استشارة مختص وزيادة الوعي حول المرض.`;
+        }
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = message;
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+    </script>
+  </body>
+</html>
